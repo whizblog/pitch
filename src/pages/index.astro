@@ -1,167 +1,95 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getPosts, formatDate } from '../lib/content.js';
+import { getPosts } from '../lib/content.js';
 import { withBase } from '../lib/paths.js';
 import { renderMarkdown } from '../../lib/markdown.mjs';
 const posts = await getPosts();
-const ordered = posts.sort((a, b) => a.metadata.order - b.metadata.order),
-  hero = ordered.find((p) => p.metadata.kind === 'hero'),
-  features = ordered.filter((p) => p.metadata.kind === 'feature'),
-  plans = ordered.filter((p) => p.metadata.kind === 'plan'),
-  questions = ordered.filter((p) => p.metadata.kind === 'question');
+const plans = posts.filter((p) => p.metadata.kind === 'plan'),
+  features = posts.filter((p) => p.metadata.kind === 'feature'),
+  questions = posts.filter((p) => p.metadata.kind === 'question');
 ---
 
 <Layout>
-  <section class="pitch-hero container">
-    {hero && (
-      <div>
-        <span class="eyebrow">MARGIN / A FICTIONAL WORKSPACE</span>
-        <h1>{hero.title}</h1>
-        <p>{hero.summary}</p>
-        <div class="pitch-actions">
-          <a class="button" href="#collection">
-            Explore the workflow
-          </a>
-          <a href="#plans">A plan that fits</a>
-        </div>
-        <span class="page-note">
-          A product campaign assembled from typed Whiz content.
-        </span>
+  <div class="quote-workspace container">
+    <section class="plan-config">
+      <h1>Margin / plan builder</h1>
+      <p>Select a plan and team size to calculate the annual cost.</p>
+      <fieldset>
+        <legend>Workspace plan</legend>
+        {plans.map((p, i) => (
+          <label class="plan-option">
+            <input
+              type="radio"
+              name="plan"
+              value={p.slug}
+              checked={i === 0}
+              data-monthly={p.metadata.monthly}
+              data-yearly={p.metadata.yearly}
+              data-title={p.title}
+            />
+            <span>
+              <strong>{p.title}</strong>
+              <small>{p.metadata.perks.join(' · ')}</small>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <div class="quote-options">
+        <label>
+          Seats
+          <input id="plan-seats" type="number" min="1" max="100" value="3" />
+        </label>
+        <label>
+          Billing
+          <select id="plan-billing">
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Annual</option>
+          </select>
+        </label>
       </div>
-    )}
-    <div
-      class="margin-paper"
-      aria-label="Illustration of a fictional workspace"
-    >
-      <div class="margin-paper-top">
-        <span>margin</span>
-        <span>A THOUGHT WORTH KEEPING</span>
-      </div>
-      <div class="paper-highlight">
-        <span class="eyebrow">TODAY’S LITTLE BEGINNING</span>
-        <h2>
-          Leave room
-          <br />
-          for the idea.
-        </h2>
-        <p>Not everything useful starts with a project plan.</p>
-      </div>
-      <div class="paper-note">
-        <span>NOTE TO SELF</span>
-        <p>Make something clear enough for someone else to continue.</p>
-      </div>
-      <div class="paper-fold" aria-hidden="true"></div>
-    </div>
-  </section>
-  <section class="pitch-strip">
-    <span>LESS ORGANISING.</span>
-    <strong>More room to think.</strong>
-    <span>A SMALL WORKSPACE MINDSET.</span>
-  </section>
-  <section class="pitch-features container" id="collection">
-    <div class="section-title">
-      <div>
-        <span class="eyebrow">FROM A THOUGHT TO SOMETHING USEFUL</span>
-        <h2>A quieter kind of workflow.</h2>
-      </div>
-      <p>
-        Give the idea enough structure.
-        <br />
-        Leave the rest of the space to you.
-      </p>
-    </div>
-    <nav class="feature-tabs" aria-label="Explore the workflow">
-      {features.map((p, i) => (
-        <button data-feature-tab={p.slug} aria-pressed={i === 0}>
-          {p.title}
-        </button>
-      ))}
-    </nav>
-    {features.map((p) => (
-      <article class="campaign-feature" data-feature-panel={p.slug}>
-        <div class="feature-graphic" aria-hidden="true">
-          <div class="graphic-sheet"></div>
-          <div class="graphic-sheet"></div>
-          <div class="graphic-sheet">
-            <span>{p.title}</span>
-            <i></i>
-            <i></i>
-            <i></i>
-          </div>
-        </div>
-        <div>
-          <span class="eyebrow">A USEFUL NEXT STEP</span>
-          <h3>{p.title}</h3>
-          <p class="dek">{p.summary}</p>
-          <div class="prose" set:html={renderMarkdown(p.content)} />
-        </div>
-      </article>
-    ))}
-  </section>
-  <section class="pitch-pricing" id="plans">
-    <div class="container">
-      <div class="section-title">
-        <div>
-          <span class="eyebrow">KEEP THE CHOICE SIMPLE</span>
-          <h2>
-            A little room,
-            <br />
-            at the right scale.
-          </h2>
-        </div>
-        <div class="billing-switch" role="group" aria-label="Billing period">
-          <button data-billing="monthly" aria-pressed="true">
-            Monthly
-          </button>
-          <button data-billing="yearly" aria-pressed="false">
-            Yearly
-          </button>
-        </div>
-      </div>
-      <div class="plan-grid">
-        {plans.map((p) => (
-          <article class="plan-card">
-            <h3>{p.title}</h3>
-            <p class="plan-price">
-              <strong
-                data-price
-                data-monthly={p.metadata.monthly}
-                data-yearly={p.metadata.yearly}
-              >
-                €{p.metadata.monthly}
-              </strong>
-              <span data-period>per month</span>
-            </p>
-            <p class="plan-description">
-              Illustrative pricing. No checkout or real offer.
-            </p>
-            <ul>
-              {p.metadata.perks.map((v) => (
-                <li>{v}</li>
-              ))}
-            </ul>
-            <a href="#questions">Read the common questions</a>
-          </article>
+      <h2>Included capabilities</h2>
+      <div class="capability-index">
+        {features.map((p) => (
+          <details>
+            <summary>{p.title}</summary>
+            <div class="prose" set:html={renderMarkdown(p.content)} />
+          </details>
         ))}
       </div>
-    </div>
+    </section>
+    <aside class="quote-receipt">
+      <span>ESTIMATE / MARGIN</span>
+      <h2 id="quote-plan">Plan estimate</h2>
+      <dl>
+        <dt>Seats</dt>
+        <dd id="quote-seats">3</dd>
+        <dt>Billing</dt>
+        <dd id="quote-period">Monthly</dd>
+        <dt>Annual total</dt>
+        <dd id="quote-annual"></dd>
+        <dt>Annual billing saves</dt>
+        <dd id="quote-savings"></dd>
+      </dl>
+      <strong id="quote-total" aria-live="polite"></strong>
+      <span id="quote-unit"></span>
+      <button class="task-action" id="export-quote">
+        Download estimate
+      </button>
+      <p>Fictional pricing · Local estimate · No purchase or signup</p>
+    </aside>
+  </div>
+  <section class="quote-faq container">
+    <h2>Plan details</h2>
+    {questions.map((p) => (
+      <details>
+        <summary>{p.title}</summary>
+        <div class="prose" set:html={renderMarkdown(p.content)} />
+      </details>
+    ))}
   </section>
-  <section class="pitch-faq container" id="questions">
-    <div>
-      <span class="eyebrow">BEFORE YOU GO FURTHER</span>
-      <h2>
-        A clear answer
-        <br />
-        is a good start.
-      </h2>
-    </div>
-    <div>
-      {questions.map((p) => (
-        <details>
-          <summary>{p.title}</summary>
-          <div class="prose" set:html={renderMarkdown(p.content)} />
-        </details>
-      ))}
-    </div>
-  </section>
+  <script
+    is:inline
+    type="module"
+    src={withBase('/workspace.js?v=task2')}
+  ></script>
 </Layout>

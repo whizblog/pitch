@@ -93,3 +93,13 @@ The fictional fixture content demonstrates the rendering model; it is not a real
 ### Structured fields
 
 Content kinds: hero, feature, plan, question. Required fields by kind: order, order, order/monthly/yearly/perks, order. See the original JSON fixtures and lib/model.mjs for the checked contract. Invalid data fails the build instead of silently changing the reader experience.
+
+## Reader workspace
+
+A configurable plan page with seat and billing inputs, annual savings, a live quote, and estimate download.
+
+- Seat & billing calculator
+- Annual savings comparison
+- Downloadable estimate
+
+Whiz supplies the published Markdown and structured metadata. Reader preferences, notes, and progress are local to this device; exports download files without uploading them. No new API credentials or backend writes are introduced by these controls.

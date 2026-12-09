@@ -898,3 +898,235 @@ textarea {
     padding-top: 40px;
   }
 }
+
+/* Task-first interface */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 12px;
+  resize: vertical;
+}
+.task-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.task-bar h1 {
+  font: 650 1.6rem/1.2 system-ui;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.task-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.task-tools button,
+.task-action {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 4px;
+}
+.task-tools label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.task-status {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.task-status:empty {
+  display: none;
+}
+.site-header {
+  padding-block: 16px;
+}
+.site-footer {
+  margin-top: 28px;
+  padding-block: 18px;
+}
+.page-note {
+  font-size: 0.875rem;
+}
+.demo-banner {
+  font-size: 12px;
+  padding-block: 5px;
+}
+@media (max-width: 600px) {
+  .task-bar {
+    align-items: start;
+  }
+  .task-bar h1 {
+    font-size: 1.35rem;
+  }
+  .task-tools {
+    gap: 8px;
+  }
+  .task-tools input {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .demo-banner,
+  .task-tools,
+  .theme-switch {
+    display: none !important;
+  }
+}
+
+/* Task-first interface */
+.quote-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 60px;
+  padding-top: 20px;
+}
+.plan-config h1 {
+  font-size: 1.7rem;
+  margin: 0;
+}
+.plan-config > p {
+  color: var(--muted);
+}
+.plan-config fieldset {
+  border: 0;
+  padding: 0;
+  margin-top: 30px;
+}
+.plan-config legend {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.plan-option {
+  display: flex;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.plan-option:has(input:checked) {
+  border: 2px solid var(--accent);
+  padding: 21px;
+  background: var(--panel);
+}
+.plan-option span {
+  display: grid;
+  gap: 8px;
+}
+.plan-option strong {
+  font-size: 1.3rem;
+}
+.plan-option small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.quote-options {
+  display: flex;
+  gap: 25px;
+  margin-block: 25px;
+}
+.quote-options label {
+  display: grid;
+  gap: 8px;
+}
+.quote-options input,
+.quote-options select {
+  padding: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.quote-options input {
+  width: 100px;
+}
+.quote-receipt {
+  align-self: start;
+  background: var(--panel);
+  padding: 28px;
+  border: 1px solid var(--ink);
+  position: sticky;
+  top: 20px;
+  box-shadow: 8px 8px 0 var(--line);
+}
+.quote-receipt > span:first-child {
+  font: 12px ui-monospace;
+}
+.quote-receipt h2 {
+  font-size: 1.5rem;
+}
+.quote-receipt dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 10px;
+  font-size: 0.9rem;
+}
+.quote-receipt dd {
+  margin: 0;
+  text-align: right;
+}
+.quote-receipt > strong {
+  display: block;
+  border-top: 1px dashed var(--ink);
+  padding-top: 20px;
+  font: 3rem ui-monospace;
+  margin-top: 20px;
+}
+.quote-receipt button {
+  display: block;
+  margin-top: 25px;
+}
+.quote-receipt p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.capability-index details,
+.quote-faq details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.capability-index summary,
+.quote-faq summary {
+  cursor: pointer;
+}
+.quote-faq {
+  padding-block: 35px;
+}
+@media (max-width: 800px) {
+  .quote-workspace {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .quote-receipt {
+    position: static;
+  }
+}
