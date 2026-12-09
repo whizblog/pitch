@@ -1,0 +1,148 @@
+[
+  {
+    "slug": "pitch-hero",
+    "title": "A calmer home for shared ideas.",
+    "summary": "Margin is a fictional workspace for notes that deserve a little room.",
+    "content": "## A place for the useful parts\n\nCollect a thought, give it context, and leave a clear next step. This campaign is a typed collection of content rather than a single hard-coded page.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-pitch"],
+    "metadata": {
+      "starter": "pitch",
+      "kind": "hero",
+      "order": 1
+    }
+  },
+  {
+    "slug": "pitch-capture",
+    "title": "Catch the thought.",
+    "summary": "Keep a note without deciding where it belongs just yet.",
+    "content": "## Catch the thought.\n\nKeep a note without deciding where it belongs just yet. A useful workspace should make the writing clear before it asks you to configure anything.\n\nThis feature belongs to the fictional Margin campaign, not to a promise about Whiz.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-pitch"],
+    "metadata": {
+      "starter": "pitch",
+      "kind": "feature",
+      "order": 2
+    }
+  },
+  {
+    "slug": "pitch-connect",
+    "title": "Find the connection.",
+    "summary": "Bring related ideas together with a little purposeful structure.",
+    "content": "## Find the connection.\n\nBring related ideas together with a little purposeful structure. A useful workspace should make the writing clear before it asks you to configure anything.\n\nThis feature belongs to the fictional Margin campaign, not to a promise about Whiz.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-pitch"],
+    "metadata": {
+      "starter": "pitch",
+      "kind": "feature",
+      "order": 3
+    }
+  },
+  {
+    "slug": "pitch-share",
+    "title": "Share the context.",
+    "summary": "A readable handoff gives someone else room to contribute.",
+    "content": "## Share the context.\n\nA readable handoff gives someone else room to contribute. A useful workspace should make the writing clear before it asks you to configure anything.\n\nThis feature belongs to the fictional Margin campaign, not to a promise about Whiz.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-pitch"],
+    "metadata": {
+      "starter": "pitch",
+      "kind": "feature",
+      "order": 4
+    }
+  },
+  {
+    "slug": "pitch-solo",
+    "title": "One thoughtful person",
+    "summary": "Illustrative pricing for the fictional Margin product.",
+    "content": "## Choose by the work\n\nThese plans demonstrate pricing fields and a billing-period control. The page does not sell a real service or collect payment.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-pitch"],
+    "metadata": {
+      "starter": "pitch",
+      "kind": "plan",
+      "monthly": 8,
+      "yearly": 80,
+      "perks": ["Private notes", "Portable exports", "A calm reading view"],
+      "order": 5
+    }
+  },
+  {
+    "slug": "pitch-studio",
+    "title": "A small good team",
+    "summary": "Illustrative pricing for the fictional Margin product.",
+    "content": "## Choose by the work\n\nThese plans demonstrate pricing fields and a billing-period control. The page does not sell a real service or collect payment.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-pitch"],
+    "metadata": {
+      "starter": "pitch",
+      "kind": "plan",
+      "monthly": 24,
+      "yearly": 240,
+      "perks": [
+        "Everything in Solo",
+        "Shared collections",
+        "Clear editing roles"
+      ],
+      "order": 6
+    }
+  },
+  {
+    "slug": "pitch-portable",
+    "title": "Can I take my writing with me?",
+    "summary": "A clear answer before you make a decision.",
+    "content": "In this fictional product, portability is part of the concept. In this Whiz starter, the content is already separated from the frontend source.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-pitch"],
+    "metadata": {
+      "starter": "pitch",
+      "kind": "question",
+      "order": 7
+    }
+  },
+  {
+    "slug": "pitch-real",
+    "title": "Is Margin a real product?",
+    "summary": "A clear answer before you make a decision.",
+    "content": "No. Margin is original fictional campaign content. The starter demonstrates a landing page assembled from Whiz post types.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-pitch"],
+    "metadata": {
+      "starter": "pitch",
+      "kind": "question",
+      "order": 8
+    }
+  }
+]
